@@ -2,1525 +2,525 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Adam Kuiken | Portfolio</title>
-
-  
-  <style>
-    
-    :root{
-      --bg: #022509;
-      --text: #E9F0EC;
-      --accent: #AB8509;
-      --panel: rgba(233, 240, 236, 0.253);
-      --panel-2: rgba(233, 240, 236, 0.203);
-      --border: rgba(233,240,236,0.14);
-      --shadow: 0 16px 40px rgba(0,0,0,0.18);
-      --radius: 18px;
-      --radius-sm: 14px;
-      --max: 1100px;
-      --nav-h: 72px;
-    }
-
-    *{ box-sizing: border-box; }
-    html{ scroll-behavior: smooth; }
-    body{
-      margin: 0;
-      font-family: Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a{
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: 160ms ease;
-    }
-    a:hover{ border-bottom-color: var(--accent); }
-
-    /* NAV */
-    .nav{
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      height: var(--nav-h);
-      display: flex;
-      align-items: center;
-      background: rgba(48, 92, 58, 0.78);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner{
-      width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 180px;
-    }
-
-    .brand-mark{
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), rgba(171,133,9,0.35));
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(233,240,236,0.18);
-    }
-
-    .brand-text{
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-text strong{
-      font-size: 14px;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-text span{
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    /* Desktop menu (unchanged behavior) */
-    .menu{
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .menu button{
-      appearance: none;
-      border: 1px solid rgba(233,240,236,0.18);
-      background: rgba(233,240,236,0.06);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: Helvetica, Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.2px;
-      transition: 180ms ease;
-      white-space: nowrap;
-    }
-
-    .menu button:hover{
-      transform: translateY(-1px);
-      border-color: rgba(171,133,9,0.55);
-      background: rgba(171,133,9,0.12);
-    }
-
-    .menu button:active{
-      transform: translateY(0px);
-    }
-
-    /* === Mobile hamburger additions === */
-    .nav-toggle{
-      display: none; /* shown only on mobile */
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid rgba(233,240,236,0.18);
-      background: rgba(233,240,236,0.06);
-      cursor: pointer;
-      transition: 180ms ease;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-toggle:hover{
-      border-color: rgba(171,133,9,0.55);
-      background: rgba(171,133,9,0.12);
-      transform: translateY(-1px);
-    }
-
-    .burger{
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 999px;
-      position: relative;
-      display: inline-block;
-      opacity: 0.95;
-    }
-
-    .burger::before,
-    .burger::after{
-      content: "";
-      position: absolute;
-      left: 0;
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 999px;
-    }
-
-    .burger::before{ top: -6px; }
-    .burger::after{ top: 6px; }
-
-    /* Mobile dropdown behavior */
-    @media (max-width: 860px){
-      .nav-inner{
-        position: relative;
-      }
-
-      .brand{
-        min-width: unset; /* allows brand + toggle to fit */
-      }
-
-      .nav-toggle{
-        display: inline-flex;
-      }
-
-      /* Replace horizontal menu with dropdown panel */
-      .menu{
-        position: absolute;
-        top: calc(var(--nav-h) - 6px);
-        right: 18px;
-        left: 18px;
-        display: none; /* hidden by default */
-        flex-direction: column;
-        gap: 10px;
-        padding: 14px;
-        border-radius: var(--radius);
-        border: 1px solid rgba(233,240,236,0.16);
-        background: rgba(48, 92, 58, 0.92);
-        backdrop-filter: blur(10px);
-        box-shadow: var(--shadow);
-      }
-
-      .menu button{
-        width: 100%;
-        padding: 12px 14px;
-        font-size: 13px;
-      }
-
-      /* When opened by JS, this class is added */
-      .menu.is-open{
-        display: flex;
-      }
-
-      /* Optional: subtle open animation */
-      .menu{
-        animation: menuPop 160ms ease;
-        transform-origin: top center;
-      }
-
-      @keyframes menuPop{
-        from{ opacity: 0; transform: translateY(-6px) scale(0.98); }
-        to{ opacity: 1; transform: translateY(0) scale(1); }
-      }
-    }
-
-    /* LAYOUT */
-    .container{
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-    section{
-      scroll-margin-top: calc(var(--nav-h) + 18px);
-      padding: 42px 0;
-    }
-    .section-title{
-      font-size: 22px;
-      letter-spacing: 0.3px;
-      margin: 0 0 16px;
-      text-align: center;
-    }
-    .section-sub{
-      text-align: center;
-      opacity: 0.9;
-      margin: 0 auto 22px;
-      max-width: 760px;
-    }
-
-    /* HERO */
-    .hero{
-      padding: 22px 0 34px;
-    }
-    .hero-card{
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid rgba(233,240,236,0.16);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-    }
-    .hero-image{
-      height: 360px;
-      background:
-        radial-gradient(1000px 500px at 20% 20%, rgba(171,133,9,0.25), transparent 55%),
-        radial-gradient(700px 500px at 80% 40%, rgba(233,240,236,0.16), transparent 55%),
-        linear-gradient(135deg, rgba(0,0,0,0.18), rgba(0,0,0,0.0)),
-        url("assets/images/chicagoskyline.jpg");
-        /*url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=2000&q=80");*/
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
-    .hero-overlay{
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(48,92,58,0.10), rgba(48,92,58,0.70));
-    }
-    .hero-content{
-      padding: 22px 22px 26px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 16px;
-      align-items: center;
-    }
-    .hero-content h1{
-      margin: 0 0 8px;
-      font-size: 28px;
-      letter-spacing: 0.4px;
-    }
-    .hero-content p{
-      margin: 0;
-      opacity: 0.9;
-      max-width: 62ch;
-    }
-    .hero-cta{
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn{
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(233,240,236,0.18);
-      background: rgba(233,240,236,0.06);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 12px;
-      transition: 180ms ease;
-      user-select: none;
-    }
-    .btn:hover{
-      transform: translateY(-1px);
-      border-color: rgba(171,133,9,0.55);
-      background: rgba(171,133,9,0.12);
-    }
-    .btn.primary{
-      border-color: rgba(171,133,9,0.60);
-      background: rgba(171,133,9,0.18);
-    }
-
-    /* ABOUT */
-    .about-card{
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.16);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      display: grid;
-      grid-template-columns: 0.25fr 0.75fr;
-      gap: 18px;
-      align-items: center;
-    }
-    .profile{
-      width: 100%;
-      aspect-ratio: 1/1;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid rgba(233,240,236,0.18);
-      background:
-        radial-gradient(500px 400px at 40% 30%, rgba(171,133,9,0.25), transparent 55%),
-        url("url");
-      background-size: cover;
-      background-position: center;
-    }
-    .bio{
-      border-radius: var(--radius);
-      background: var(--panel-2);
-      border: 1px solid rgba(233,240,236,0.12);
-      padding: 14px 16px;
-      text-align: center;
-    }
-    .bio p{ margin: 0; opacity: 0.95; }
-
-    /* CAREER */
-    .career{
-      display: grid;
-      gap: 14px;
-    }
-    .career-row{
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.16);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 16px;
-      align-items: center;
-    }
-    .career-row.alt{
-      grid-template-columns: 1.1fr 0.9fr;
-    }
-    .career-media{
-      width: 100%;
-      height: 170px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.18);
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-color: rgba(233,240,236,0.06);
-      overflow: hidden;
-      position: relative;
-    }
-    .career-media::after{
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.28));
-    }
-    .career-text{
-      border-radius: var(--radius);
-      background: var(--panel-2);
-      border: 1px solid rgba(233,240,236,0.12);
-      padding: 14px 16px;
-      text-align: center;
-    }
-    .career-text h3{
-      margin: 0 0 6px;
-      font-size: 16px;
-      letter-spacing: 0.2px;
-    }
-    .career-text p{
-      margin: 0;
-      opacity: 0.92;
-      font-size: 13px;
-    }
-
-    /* SKILLS */
-    .skills-card{
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.16);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      text-align: center;
-    }
-    table{
-      width: 100%;
-      border-collapse: collapse;
-      border: none;
-      margin: 10px auto 0;
-      table-layout: fixed;
-    }
-    th, td{
-      border: none;                /* borderless tables */
-      padding: 10px 8px;
-      text-align: center;          /* center-aligned elements */
-      vertical-align: middle;
-      word-wrap: break-word;
-    }
-    thead th{
-      font-size: 13px;
-      letter-spacing: 0.3px;
-      color: var(--text);
-      opacity: 0.95;
-    }
-    tbody td{
-      font-size: 13px;
-      opacity: 0.93;
-    }
-    .row-chip{
-      display: inline-block;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(233,240,236,0.06);
-      border: 1px solid rgba(233,240,236,0.12);
-      min-width: 160px;
-    }
-    /* Skills table mobile optimization */
-    @media (max-width: 720px){
-      .skills-card table{
-        width: 100%;
-      }
-
-      .skills-card thead{
-        display: none; /* hide headers on mobile */
-      }
-
-      .skills-card tbody tr{
-        display: block;
-        margin: 12px 0;
-        border-radius: var(--radius);
-        background: rgba(233,240,236,0.06);
-        border: 1px solid rgba(233,240,236,0.12);
-        padding: 10px;
-      }
-
-      .skills-card tbody td{
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 8px 6px;
-      }
-
-      /* Label each cell with its column heading using data-label */
-      .skills-card tbody td::before{
-        content: attr(data-label);
-        font-size: 12px;
-        opacity: 0.85;
-        letter-spacing: 0.2px;
-      }
-
-      .row-chip{
-        width: 100%;
-        min-width: unset;
-      }
-    }
-
-    /* CERTS */
-    .certs-area{
-      margin-top: 18px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.16);
-      background: var(--panel-2);
-      padding: 18px;
-      text-align: center;
-    }
-    .cert-buttons{
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .cert-btn{
-      border-radius: 999px;
-      border: 1px solid rgba(171,133,9,0.55);
-      background: rgba(171,133,9,0.14);
-      padding: 14px 12px;
-      text-align: center;
-      font-size: 13px;
-      cursor: pointer;
-      transition: 180ms ease;
-      color: var(--text);
-    }
-    .cert-btn:hover{
-      transform: translateY(-1px);
-      background: rgba(171,133,9,0.22);
-      border-color: rgba(171,133,9,0.85);
-    }
-
-    /* CONTACT */
-    .contact-card{
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.16);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      text-align: center;
-    }
-    .contact-links{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 12px;
-    }
-    .pill{
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(233,240,236,0.18);
-      background: rgba(233,240,236,0.06);
-      transition: 180ms ease;
-      font-size: 12px;
-    }
-    .pill:hover{
-      transform: translateY(-1px);
-      border-color: rgba(171,133,9,0.55);
-      background: rgba(171,133,9,0.12);
-    }
-    .consulting-panel{
-      margin-top: 14px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.12);
-      background: rgba(233,240,236,0.06);
-      padding: 14px 16px;
-      text-align: center;
-    }
-    .consulting-panel b{
-      color: var(--text);
-      border-bottom: 1px solid rgba(171,133,9,0.55);
-      padding-bottom: 2px;
-    }
-
-    /* FOOTER */
-    footer{
-      padding: 20px 0 32px;
-      text-align: center;
-      opacity: 0.85;
-      font-size: 12px;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 860px){
-      .hero-content{
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .hero-cta{ justify-content: center; }
-      .about-card{
-        grid-template-columns: 1fr;
-      }
-      .career-row, .career-row.alt{
-        grid-template-columns: 1fr;
-      }
-      .cert-buttons{
-        grid-template-columns: 1fr;
-      }
-      .brand{ min-width: unset; }
-    }
-
-    /* PROJECTS SECTION */
-    .projects-section .section-header {
-      margin-bottom: 1.25rem;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.25rem;
-    }
-
-    /* 2-up on desktop, 1-up on mobile */
-    .project-card {
-      grid-column: span 12;
-      border-radius: 18px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-    }
-
-    @media (min-width: 900px) {
-      .project-card {
-        grid-column: span 6;
-      }
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
-    }
-
-    /* Make image behave like a button/link */
-    .project-media {
-      display: block;
-      position: relative;
-      outline: none;
-    }
-
-    .project-media img {
-      display: block;
-      width: 100%;
-      height: 190px;
-      object-fit: contain;
-      object-position: center center;
-      background-color: rgba(233,240,236,0.06);
-      filter: saturate(1.05) contrast(1.02);
-      transition: transform 180ms ease, filter 180ms ease;
-    }
-
-    .project-image {
-      height: 190px;
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-color: rgba(233,240,236,0.06);
-    }
-
-    .project-card:hover .project-media img {
-      transform: scale(1.02);
-      filter: saturate(1.1) contrast(1.05);
-    }
-
-    .project-media:focus-visible {
-      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.55);
-      border-radius: 14px;
-    }
-
-    .project-content {
-      padding: 1rem 1rem 1.1rem;
-    }
-
-    .project-top {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-title {
-      margin: 0;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
-    }
-
-    .project-desc {
-      margin: 0 0 0.9rem;
-      opacity: 0.9;
-      line-height: 1.45;
-      font-size: 0.96rem;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.28rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      opacity: 0.95;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .project-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .text-link {
-      text-decoration: none;
-      font-weight: 600;
-      opacity: 0.9;
-      transition: opacity 150ms ease, transform 150ms ease;
-    }
-
-    .text-link:hover {
-      opacity: 1;
-      transform: translateX(2px);
-    }
-
-    .text-link:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.55);
-      border-radius: 8px;
-    }
-    /* Project gallery under project content */
-    .project-gallery{
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .project-gallery-item{
-      display: block;
-      height: 90px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(233,240,236,0.18);
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: rgba(233,240,236,0.06);
-      position: relative;
-      overflow: hidden;
-      transition: 180ms ease;
-    }
-
-    .project-gallery-item::after{
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0,0,0,0.05),
-        rgba(0,0,0,0.25)
-      );
-      opacity: 0;
-      transition: 180ms ease;
-    }
-
-    .project-gallery-item:hover{
-      transform: translateY(-2px);
-      border-color: rgba(171,133,9,0.55);
-    }
-
-    .project-gallery-item:hover::after{
-      opacity: 1;
-    }
-
-    /* Responsive behavior */
-    @media (max-width: 900px){
-      .project-gallery{
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 600px){
-      .project-gallery{
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .project-gallery-item{
-        height: 120px;
-      }
-    }
-    /* Standalone project gallery */
-    .gallery-grid{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .gallery-tile{
-      display: block;
-      height: 220px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(233,240,236,0.18);
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-color: rgba(233,240,236,0.06);
-      position: relative;
-      overflow: hidden;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .gallery-tile::after{
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0,0,0,0.05),
-        rgba(0,0,0,0.35)
-      );
-      opacity: 0;
-      transition: opacity 180ms ease;
-    }
-
-    .gallery-tile:hover{
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .gallery-tile:hover::after{
-      opacity: 1;
-    }
-
-    /* Responsive layout */
-    @media (max-width: 1000px){
-      .gallery-grid{
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px){
-      .gallery-grid{
-        grid-template-columns: 1fr;
-      }
-      .gallery-tile{
-        height: 260px;
-      }
-    }
-
-  </style>
+  <meta name="description" content="Adam Kuiken: Software Consultant, Engineer and Artist. Take a comic-book road trip through his career, projects and art." />
+  <meta name="theme-color" content="#ffd23f" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Adam Kuiken | Portfolio" />
+  <meta property="og:description" content="Software Consultant • Engineer • Artist" />
+  <meta property="og:url" content="https://adamkuiken.github.io/" />
+  <meta property="og:image" content="https://adamkuiken.github.io/assets/images/web/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="assets/fonts/bangers-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/comic-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script>
+    /* Pick the experience before first paint: the 3D drive, or the flat comic
+       (reduced motion, no WebGL 2, or the visitor chose it last time). */
+    (function () {
+      var d = document.documentElement, pref = null;
+      try { pref = localStorage.getItem('ak-mode'); } catch (e) {}
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var gl = 'WebGL2RenderingContext' in window;
+      var drive = gl && (pref ? pref === 'drive' : !reduce);
+      d.classList.add(drive ? 'mode-drive' : 'mode-comic');
+      if (drive) d.classList.add('is-loading');
+      if (!gl) d.classList.add('no-webgl');
+    })();
+  </script>
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script>
+    /* Drive mode: fetch the 3D code in parallel now instead of one import at a time later. */
+    if (document.documentElement.classList.contains('mode-drive')) {
+      ['vendor/three.module.min.js', 'js/world/world.js', 'js/world/util.js', 'js/world/road.js', 'js/world/zones.js',
+       'js/world/comic.js', 'js/world/props.js', 'js/world/signs.js', 'js/world/car.js'].forEach(function (p) {
+        var l = document.createElement('link');
+        l.rel = 'modulepreload';
+        l.href = 'assets/' + p;
+        document.head.appendChild(l);
+      });
+    }
+  </script>
+  <link rel="modulepreload" href="assets/js/stops.js" />
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 
 <body>
-  <!-- NAV -->
-  <header class="nav">
-    <div class="nav-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true"></div>
-        <div class="brand-text">
-          <strong>Adam Kuiken</strong>
-          <span>Software Consultant • Engineer • Artist</span>
-        </div>
-      </div>
+  <a class="skip-link" href="#content" data-mode-set="comic">Skip the drive and read the comic version</a>
 
-      <!-- Mobile hamburger -->
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-        <span class="burger" aria-hidden="true"></span>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="sfx" aria-hidden="true">VROOOM!</div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="brand" href="#home" data-nav="home">
+      <span class="brand__mark" aria-hidden="true">AK</span>
+      <span class="brand__text">
+        <strong>Adam Kuiken</strong>
+        <span>Software Consultant • Engineer • Artist</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span class="burger" aria-hidden="true"></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Main navigation">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#chapter-career" data-nav="career">Career</a>
+      <a href="#chapter-projects" data-nav="projects">Projects</a>
+      <a href="#gallery" data-nav="art">Art</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#certifications" data-nav="certifications">Certs</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <button class="mode-btn" type="button" data-mode-toggle>
+        <span class="when-drive">Comic mode</span>
+        <span class="when-comic">Drive mode</span>
       </button>
-
-      <nav id="navMenu" class="menu" aria-label="Main navigation">
-        <button data-target="home">Home</button>
-        <button data-target="about">About Me</button>
-        <button data-target="career">My Career</button>
-        <button data-target="projects">Personal Projects</button>
-        <button data-target="skills">My Skills</button>
-        <button data-target="certifications">Certifications</button>
-        <button data-target="contact">Get in Touch</button>
-      </nav>
-    </div>
-
+    </nav>
   </header>
 
-  <!-- HOME / HERO -->
-  <main>
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-image" role="img" aria-label="Hero background image">
-            <div class="hero-overlay"></div>
-          </div>
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__burst">
+      <span class="loader__wheel" aria-hidden="true"></span>
+      <span class="loader__text">Fueling up…</span>
+    </div>
+  </div>
 
-          <div class="hero-content">
-            <div>
-              <h1>Building Solutions and Art with a Passion for Creation</h1>
-              <p>
-                Results-Oriented Software Engineer | Expert in Delivering Scalable Solutions and Driving Innovation |
-                Transforming Ideas into Reality
-
-                Multimedia Artist & Maker | Wood, Glass, Laser Etching & Experimental Design |
-                Turning Ideas into Tangible Art
-              </p>
-            </div>
-
-            <div class="hero-cta">
-              <button class="btn primary" data-target="contact">Contact Me</button>
-              <button class="btn" data-target="career">View My Work</button>
-            </div>
-          </div>
+  <main id="content">
+    <!-- COVER / HERO -->
+    <section class="cover" id="home" aria-labelledby="cover-title">
+      <div class="cover__inner">
+        <p class="cover__issue"><span>Vol. 1</span><span>No. 1</span></p>
+        <h1 class="cover__title" id="cover-title">
+          <span class="cover__name">Adam Kuiken</span>
+          <span class="cover__role">Software Consultant • Engineer • Artist</span>
+        </h1>
+        <p class="cover__headline">Building Solutions and Art with a Passion for Creation</p>
+        <ul class="cover__tags">
+          <li>Results-Oriented Software Engineer | Expert in Delivering Scalable Solutions and Driving Innovation | Transforming Ideas into Reality</li>
+          <li>Multimedia Artist &amp; Maker | Wood, Glass, Laser Etching &amp; Experimental Design | Turning Ideas into Tangible Art</li>
+        </ul>
+        <div class="cover__cta">
+          <a class="btn btn--red" href="#contact" data-nav="contact">Contact Me</a>
+          <a class="btn" href="#chapter-career" data-nav="career">View My Work</a>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT ME -->
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-sub">
-          Software Engineer, Artist, & Soccer Player
-        </p>
-
-        <div class="about-card">
-          <div class="profile" aria-label="Profile photo">
-            <div class="profile" style="background-image:url('assets/images/me.JPG');"></div>
-          </div>
-          <div class="bio">
-            <p>
-              Hi my name is Adam. I have a B.S. in Computer Science from The Pennsylvania State University. 
-              I'm and avid A.S. Roma fan and love to play soccer (football) any time I get the chance. 
-              I enjoy learning new mediums for artistic expression; so far I have worked with wood, stained-glass, additive manufacturing, metals, and good-old pencil and paper.
-            </p>
-          </div>
+    <div class="stage">
+      <!-- ABOUT -->
+      <article class="panel panel--billboard" id="about" data-stop="about" tabindex="-1" aria-labelledby="about-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 1 · About me</p>
+            <h2 class="panel__title" id="about-title">About Me</h2>
+            <p class="panel__sub">Software Engineer, Artist, &amp; Soccer Player</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="about">
+              <figure class="about__photo">
+                <img decoding="async" fetchpriority="low" src="assets/images/web/me.jpg" srcset="assets/images/web/me-sm.jpg 446w, assets/images/web/me.jpg 784w" sizes="(max-width: 760px) 260px, 280px" alt="Portrait of Adam Kuiken" width="784" height="900" />
+              </figure>
+              <div class="bubble">
+                <p>Hi, my name is Adam. I have a B.S. in Computer Science from The Pennsylvania State University.
+                  I'm an avid A.S. Roma fan and love to play soccer (football) any time I get the chance.
+                  I enjoy learning new mediums for artistic expression; so far I have worked with wood, stained-glass,
+                  additive manufacturing, metals, and good-old pencil and paper.</p>
+              </div>
+            </div>
+          </div></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- MY CAREER -->
-    <section id="career">
-      <div class="container">
-        <h2 class="section-title">My Career</h2>
-        <p class="section-sub">
-          I have been fortunate enough to work for some great organizations throughout my career:
-        </p>
+      <!-- CAREER -->
+      <header class="chapter" id="chapter-career">
+        <h2 class="chapter__title">My Career</h2>
+        <p class="chapter__text">I have been fortunate enough to work for some great organizations throughout my career:</p>
+      </header>
 
-        <div class="career">
-          <!-- Row 1 -->
-          <div class="career-row">
-            <div class="career-media" style="background-image:url('assets/images/hololens_img.png');"></div>
-            <div class="career-text">
-              <h3>Intern / Shirley Ryan AbilityLab / Chicago, IL</h3>
-              <p>
-                • Engineered an augmented reality-driven prosthetic arm prototype for amputees by merging Python and C# code with muscle sensor technology within the Unity environment for optimized functionality and user control.
-                • Utilized Microsoft HoloLens to visualize the real-time movement of the virtual prosthesis, superimposing digital assets and models intothe wearer's field of view.</p>
+      <article class="panel panel--guide" id="career-sralab" data-stop="career-sralab" tabindex="-1" aria-labelledby="sralab-title">
+        <div class="panel__frame">
+          <p class="caption">Meanwhile, in Chicago, IL…</p>
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 2 · My career</p>
+            <h3 class="panel__title" id="sralab-title">Shirley Ryan AbilityLab</h3>
+            <p class="panel__sub">Intern · Chicago, IL</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="job">
+              <figure class="job__media">
+                <img decoding="async" fetchpriority="low" src="assets/images/web/hololens.jpg" srcset="assets/images/web/hololens-sm.jpg 720w, assets/images/web/hololens.jpg 1280w" sizes="(max-width: 760px) 92vw, 300px" alt="Engineer wearing a HoloLens headset viewing holographic data" width="1280" height="720" />
+              </figure>
+              <ul class="bullets">
+                <li>Engineered an augmented reality-driven prosthetic arm prototype for amputees by merging Python and C# code with muscle sensor technology within the Unity environment for optimized functionality and user control.</li>
+                <li>Utilized Microsoft HoloLens to visualize the real-time movement of the virtual prosthesis, superimposing digital assets and models into the wearer's field of view.</li>
+              </ul>
             </div>
-          </div>
-
-          <!-- Row 2 (alt) -->
-          <div class="career-row alt">
-            <div class="career-text">
-              <h3>Intern / Institute for Human and Machine Cognition (IHMC) / Pensacola, FL</h3>
-              <p>
-                • Developed a multi-user, virtual reality robotics control simulation leveraging expertise in physics, networking, programming, product development, and ROS integration.
-                • Architected exoskeleton control simulations in collaboration with a cross-disciplinary team of engineers.
-                • Enabled real-time user interaction with physical robotic exoskeleton through the creation of an innovative control schema.</p>
-            </div>
-            <div class="career-media video">
-              <iframe
-                src="https://www.youtube.com/embed/wC5rICxU2e0"
-                title="IHMC Eva Project"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
-            </div>
-
-          </div>
-
-          <!-- Row 3 -->
-          <div class="career-row">
-             <a
-                href="https://ukwenzavr.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="career-media image-link"
-                style="background-image:url('assets/images/ukwenza.png');"
-                aria-label="ukwenzavr"
-              ></a>
-            <div class="career-text">
-              <h3>Student Consultant / Ukwenza VR / Nairobi, Kenya</h3>
-              <p>
-                • Elevated student learning experience through the design and execution of an immersive educational VR program.
-                • Conducted research on various product deployment strategies, ensuring streamlined processes and impactful outcomes.
-                • Offered tailored guidance across business and engineering disciplines to a local startup as a valued member of a multidisciplinary team.
-                • Built a Virtual Reality educational app to foster environmental conservation awareness among children.
-                • Improved product adoption rate by refining functionality through collaborative efforts with stakeholders.
-                • Gained valuable user feedback for product refinement by leading test trials of virtual reality experiences in three Kenyan schools.</p>
-            </div>
-          </div>
-
-          <!-- Row 4 (alt) -->
-          <div class="career-row alt">
-            <div class="career-text">
-              <h3>Software Consultant / EnVista Corporation</h3>
-              <p>
-                • Employed Power BI to craft compelling reports, integrating dynamic visualizations for thorough data analysis.
-                • Automated business operations by engineering advanced AI solutions through the utilization of APIs.
-                • Drove business success by enhancing decision-making processes through ML models, including sales forecasting algorithms.
-                • Enabled uninterrupted data flow across diverse systems and platforms by executing seamless data migrations, bolstering client business protocols.
-                • Maximized client satisfaction by creating client-centric financial reports and addressing diverse business requirements through collaborative consultation.
-                • Facilitated executive decision-making by delivering insights into company finances through internal reporting initiatives.</p>
-            </div>
-            <div class="career-media" style="background-image:url('assets/images/envista.png');"></div>
-          </div>
-
-          <!-- Row 5 -->
-          <div class="career-row">
-            <div class="career-media" style="background-image:url('assets/images/colaberry.png');"></div>
-            <div class="career-text">
-              <h3>Digital Data Analytics Developer / Colaberry Inc. (Working with Major Energy Corporation)</h3>
-              <p>
-                • Developed organization-wide reporting and analytics solutions, enabling growth tracking and performance benchmarking.
-                • Aggregated corporate and industry data to deliver intuitive analytics, empowering long-term strategic decision-making.
-                • Collaborated with a cross-functional team to enhance machine learning algorithms, improving model accuracy by 20% to meet stakeholder requirements.
-                • Leveraged a full-stack skillset to design and deploy a server-client web application integrating a custom AI chat model.
-                • Improved driver safety by over 50% across the organization's fleet by developing a vehicle tracking system with automated email alerts and real-time monitoring</p>
-            </div>
-          </div>
+          </div></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section projects-section">
-      <div class="section-header">
-        <h2 class="section-title">Projects</h2>
-        <p class="section-subtitle">A few Projects I have made over the years</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <article class="project-card">
-          <a
-            class="project-media"
-            href="https://github.com/adamkuiken/Fusion360-pattern-Script"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Fusion360 Pattern Script in a new tab"
-          >
-            <img
-              src="assets/images/fusion360lgo.png"
-              alt="Fusion360 Pattern Script"
-              loading="lazy"
-            />
-          </a>
-
-          <div class="project-content">
-            <div class="project-top">
-              <h3 class="project-title">Fusion360 Pattern Script</h3>
-              <div class="project-tags">
-                <span class="chip">Fusion 360</span>
-                <span class="chip">CAD</span>
-                <span class="chip">API Integration</span>
-              </div>
+      <article class="panel panel--guide" id="career-ihmc" data-stop="career-ihmc" tabindex="-1" aria-labelledby="ihmc-title">
+        <div class="panel__frame">
+          <p class="caption">Meanwhile, in Pensacola, FL…</p>
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 3 · My career</p>
+            <h3 class="panel__title" id="ihmc-title">Institute for Human and Machine Cognition (IHMC)</h3>
+            <p class="panel__sub">Intern · Pensacola, FL</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="job">
+              <figure class="job__media job__media--video">
+                <button class="video-btn" type="button" data-youtube="wC5rICxU2e0" data-title="IHMC Eva Project">
+                  <img src="https://i.ytimg.com/vi/wC5rICxU2e0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" />
+                  <span class="video-btn__play"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg> Play video</span>
+                  <span class="visually-hidden">Play the IHMC Eva Project video</span>
+                </button>
+              </figure>
+              <ul class="bullets">
+                <li>Developed a multi-user, virtual reality robotics control simulation leveraging expertise in physics, networking, programming, product development, and ROS integration.</li>
+                <li>Architected exoskeleton control simulations in collaboration with a cross-disciplinary team of engineers.</li>
+                <li>Enabled real-time user interaction with physical robotic exoskeleton through the creation of an innovative control schema.</li>
+              </ul>
             </div>
-
-            <p class="project-desc">
-              Utilized Fusion360 API and C# scripting to automate patterned cuts that enhanced additive manufacturing workflow efficiency.
-
-              Originally, I designed this to pattern-cut LEGOs so that I could turn any 3d model into a LEGO set!!!
-            </p>
-
-            <div class="project-links">
-              <a class="text-link" href="https://github.com/adamkuiken/Fusion360-pattern-Script" target="_blank" rel="noopener noreferrer">
-                View project →
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-card">
-          <a
-            class="project-media"
-            href="https://github.com/adamkuiken"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open ChatGPT Custom PowerBI Visual in a new tab"
-          >
-            <img
-              src="assets/images/chatgtlogo2.png"
-              alt="ChatGPT Custom PowerBI Visual"
-              loading="lazy"
-            />
-          </a>
-
-          <div class="project-content">
-            <div class="project-top">
-              <h3 class="project-title">ChatGPT Custom PowerBI Visual</h3>
-              <div class="project-tags">
-                <span class="chip">Power BI</span>
-                <span class="chip">Ai</span>
-                <span class="chip">Analytics</span>
-              </div>
-            </div>
-
-            <p class="project-desc">
-              Delivered a cutting-edge user engagement solution by integrating OpenAI API into a website and Power BI visual, improving user interaction with advanced chatbot capabilities and semantic analysis.
-            </p>
-
-            <div class="project-links">
-              <a class="text-link" href="https://github.com/adamkuiken" target="_blank" rel="noopener noreferrer">
-                View project →
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-card">
-          <a
-            class="project-media"
-            href="https://github.com/adamkuiken/city_map_vector_generator"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open City Map Vector Generator in a new tab"
-          >
-            <img
-              src="assets/images/chicagovector2.JPG"
-              alt="City Map Vector Generator"
-              loading="lazy"
-            />
-          </a>
-
-          <div class="project-content">
-            <div class="project-top">
-              <h3 class="project-title">City Map Vector Generator</h3>
-              <div class="project-tags">
-                <span class="chip">Python</span>
-                <span class="chip">GIS</span>
-                <span class="chip">Laser Engraving</span>
-              </div>
-            </div>
-
-            <p class="project-desc">
-              Developed a custom application that programmatically generates city maps as high-resolution vector graphics, enabling the creation of precision-cut, map-based art pieces using industrial laser-cutting equipment.
-            </p>
-
-            <div class="project-links">
-              <a class="text-link" href="https://github.com/adamkuiken/city_map_vector_generator" target="_blank" rel="noopener noreferrer">
-                View project →
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <!-- Project with image gallery -->
-          <div class="project-card">
-            <div class="project-image"
-                style="background-image:url('assets/images/project-main.jpg');">
-            </div>
-
-            <div class="project-content">
-              <h3>Art Projects</h3>
-              <p>
-                Some of the Art I have created recently
-              </p>
-              <span class="project-tech">Media: Woodworking · Stained Glass · Spray Paint</span>
-
-              <!-- Gallery grid BELOW project text -->
-              <div class="project-gallery" aria-label="Project image gallery">
-                <a class="project-gallery-item"
-                  href="assets/images/mural.PNG"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style="background-image:url('assets/images/mural.PNG');"
-                  aria-label="Mural"></a>
-
-                <a class="project-gallery-item"
-                  href="assets/images/block1.jpeg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style="background-image:url('assets/images/block1.jpeg');"
-                  aria-label="View project image 2"></a>
-
-                <a class="project-gallery-item"
-                  href="assets/images/board1.jpg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style="background-image:url('assets/images/board1.jpg');"
-                  aria-label="View project image 3"></a>
-
-                <a class="project-gallery-item"
-                  href="assets/images/laserboard1.jpg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style="background-image:url('assets/images/laserboard1.jpg');"
-                  aria-label="View project image 4"></a>
-              </div>
-            </div>
-          </div>
-
-      </div>
-    </section>
-    <!-- PROJECT GALLERY -->
-    <section id="project-gallery">
-      <div class="container">
-        <h2 class="section-title">Art Gallery</h2>
-        <p class="section-sub">
-          Some of the Art I have created recently
-        </p>
-
-        <div class="gallery-grid">
-          <a class="gallery-tile"
-            href="assets/images/mural.PNG"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="background-image:url('assets/images/mural.PNG');"
-            aria-label="View project image 1"></a>
-
-          <a class="gallery-tile"
-            href="assets/images/block1.jpeg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="background-image:url('assets/images/block1.jpeg');"
-            aria-label="View project image 2"></a>
-
-          <a class="gallery-tile"
-            href="assets/images/board1.jpg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="background-image:url('assets/images/board1.jpg');"
-            aria-label="View project image 3"></a>
-
-          <a class="gallery-tile"
-            href="assets/images/laserboard1.jpg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="background-image:url('assets/images/laserboard1.jpg');"
-            aria-label="View project image 4"></a>
-
-          <a class="gallery-tile"
-            href="assets/images/multiboard1.jpg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="background-image:url('assets/images/multiboard1.jpg');"
-            aria-label="View project image 5"></a>
-
-          <a class="gallery-tile"
-            href="assets/images/multiboard3.jpg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="background-image:url('assets/images/multiboard3.jpg');"
-            aria-label="View project image 6"></a>
+          </div></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-
-    <!-- MY SKILLS + CERTIFICATIONS -->
-    <section id="skills">
-      <div class="container">
-        <h2 class="section-title">My Skills</h2>
-        <p class="section-sub">
-          ________________________________________________________________________________
-        </p>
-
-        <div class="skills-card">
-          <table aria-label="Skills table">
-            <thead>
-              <tr>
-                <th>Professional</th>
-                <th>Technical / Analytical</th>
-                <th>Creative</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- 10 placeholder rows -->
-              <tbody>
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Stakeholder Communication</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">Python</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">JavaScript</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Cross-Functional Collaboration</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">C#</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">HTML</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Leadership Without Authority</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">Java</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">CSS</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Strategic Decision-Making</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">C</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">ReactJS</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Root Cause Analysis</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">R</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">TypeScript</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Analytical Thinking</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">SQL</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">Fusion360 CAD</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Ownership Mentality</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">Unity3D Engine</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">Arduino</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Engineering Design</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">Linux</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">Power BI</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Prioritization & Time Management</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">Azure</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">Git</span>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td data-label="Professional">
-                    <span class="row-chip">Adaptability in Fast-Paced Environments</span>
-                  </td>
-                  <td data-label="Technical / Analytical">
-                    <span class="row-chip">DAX · NodeJS · REST</span>
-                  </td>
-                  <td data-label="Creative">
-                    <span class="row-chip">Data Visualization</span>
-                  </td>
-                </tr>
-              </tbody>
-
-            </tbody>
-          </table>
-
-          <div id="certifications" class="certs-area">
-            <h2 class="section-title" style="margin: 0;">Certifications</h2>
-            <div class="cert-buttons">
-                <a
-                    class="cert-btn"
-                    href="https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/?practice-assessment-type=certification"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >
-                    PowerBI Data Analyst Associate
+      <article class="panel panel--guide" id="career-ukwenza" data-stop="career-ukwenza" tabindex="-1" aria-labelledby="ukwenza-title">
+        <div class="panel__frame">
+          <p class="caption">Meanwhile, in Nairobi, Kenya…</p>
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 4 · My career</p>
+            <h3 class="panel__title" id="ukwenza-title">Ukwenza VR</h3>
+            <p class="panel__sub">Student Consultant · Nairobi, Kenya</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="job">
+              <figure class="job__media job__media--logo job__media--dark">
+                <a href="https://ukwenzavr.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ukwenza VR (opens in a new tab)">
+                  <img decoding="async" fetchpriority="low" src="assets/images/ukwenza.png" alt="Ukwenza VR logo" width="338" height="139" />
                 </a>
-                <a
-                    class="cert-btn"
-                    href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >
-                    Azure AI Engineer Associate
-                </a>
+              </figure>
+              <ul class="bullets">
+                <li>Elevated student learning experience through the design and execution of an immersive educational VR program.</li>
+                <li>Conducted research on various product deployment strategies, ensuring streamlined processes and impactful outcomes.</li>
+                <li>Offered tailored guidance across business and engineering disciplines to a local startup as a valued member of a multidisciplinary team.</li>
+                <li>Built a Virtual Reality educational app to foster environmental conservation awareness among children.</li>
+                <li>Improved product adoption rate by refining functionality through collaborative efforts with stakeholders.</li>
+                <li>Gained valuable user feedback for product refinement by leading test trials of virtual reality experiences in three Kenyan schools.</li>
+              </ul>
             </div>
-          </div>
+          </div></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- GET IN TOUCH -->
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title">Get in Touch</h2>
-        <p class="section-sub">
-          Links for email, phone, LinkedIn, and GitHub, plus a consulting inquiries panel.
-        </p>
-
-        <div class="contact-card">
-          <div class="contact-links">
-            <a class="pill" href="mailto:adkuiken@gmail.com">Email</a>
-            <a class="pill" href="tel:+17086740833">Phone</a>
-            <a class="pill" href="https://www.linkedin.com/in/adam-kuiken/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a class="pill" href="https://github.com/adamkuiken" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
-
-        <!-- Hide Consultancy until page is up 
-          <div class="consulting-panel">
-            <div>
-              For consulting inquiries please go to
-              <a href="https://example.com" target="_blank" rel="noreferrer"><b>Consulting Company</b></a>
-              or reach me at
-              <a href="mailto:consulting@email.com"><b>consulting@email.com</b></a>.
+      <article class="panel panel--guide" id="career-envista" data-stop="career-envista" tabindex="-1" aria-labelledby="envista-title">
+        <div class="panel__frame">
+          <p class="caption">And then…</p>
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 5 · My career</p>
+            <h3 class="panel__title" id="envista-title">EnVista Corporation</h3>
+            <p class="panel__sub">Software Consultant</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="job">
+              <figure class="job__media job__media--logo">
+                <img decoding="async" fetchpriority="low" src="assets/images/envista.png" alt="EnVista logo" width="340" height="148" />
+              </figure>
+              <ul class="bullets">
+                <li>Employed Power BI to craft compelling reports, integrating dynamic visualizations for thorough data analysis.</li>
+                <li>Automated business operations by engineering advanced AI solutions through the utilization of APIs.</li>
+                <li>Drove business success by enhancing decision-making processes through ML models, including sales forecasting algorithms.</li>
+                <li>Enabled uninterrupted data flow across diverse systems and platforms by executing seamless data migrations, bolstering client business protocols.</li>
+                <li>Maximized client satisfaction by creating client-centric financial reports and addressing diverse business requirements through collaborative consultation.</li>
+                <li>Facilitated executive decision-making by delivering insights into company finances through internal reporting initiatives.</li>
+              </ul>
             </div>
-          </div> -->
+          </div></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <footer>
-      <div class="container">© <span id="year"></span> Adam Kuiken • Built with HTML/CSS</div>
-    </footer>
+      <article class="panel panel--guide" id="career-colaberry" data-stop="career-colaberry" tabindex="-1" aria-labelledby="colaberry-title">
+        <div class="panel__frame">
+          <p class="caption">Which brings us to…</p>
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 6 · My career</p>
+            <h3 class="panel__title" id="colaberry-title">Colaberry Inc.</h3>
+            <p class="panel__sub">Digital Data Analytics Developer · Working with a Major Energy Corporation</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="job">
+              <figure class="job__media job__media--logo">
+                <img decoding="async" fetchpriority="low" src="assets/images/colaberry.png" alt="Colaberry logo" width="433" height="116" />
+              </figure>
+              <ul class="bullets">
+                <li>Developed organization-wide reporting and analytics solutions, enabling growth tracking and performance benchmarking.</li>
+                <li>Aggregated corporate and industry data to deliver intuitive analytics, empowering long-term strategic decision-making.</li>
+                <li>Collaborated with a cross-functional team to enhance machine learning algorithms, improving model accuracy by 20% to meet stakeholder requirements.</li>
+                <li>Leveraged a full-stack skillset to design and deploy a server-client web application integrating a custom AI chat model.</li>
+                <li>Improved driver safety by over 50% across the organization's fleet by developing a vehicle tracking system with automated email alerts and real-time monitoring.</li>
+              </ul>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- PROJECTS -->
+      <header class="chapter" id="chapter-projects">
+        <h2 class="chapter__title">Projects</h2>
+        <p class="chapter__text">A few Projects I have made over the years</p>
+      </header>
+
+      <article class="panel panel--billboard" id="project-fusion" data-stop="project-fusion" tabindex="-1" aria-labelledby="fusion-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 7 · Projects</p>
+            <h3 class="panel__title" id="fusion-title">Fusion360 Pattern Script</h3>
+            <ul class="chips" aria-label="Tags"><li>Fusion 360</li><li>CAD</li><li>API Integration</li></ul>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="project">
+              <a class="project__media" href="https://github.com/adamkuiken/Fusion360-pattern-Script" target="_blank" rel="noopener noreferrer" aria-label="Open Fusion360 Pattern Script on GitHub (new tab)">
+                <img decoding="async" fetchpriority="low" src="assets/images/fusion360lgo.png" alt="Autodesk Fusion 360 logo" width="1278" height="630" />
+              </a>
+              <div class="project__text">
+                <p>Utilized Fusion360 API and C# scripting to automate patterned cuts that enhanced additive manufacturing workflow efficiency.</p>
+                <p class="shout">Originally, I designed this to pattern-cut LEGOs so that I could turn any 3d model into a LEGO set!!!</p>
+                <a class="btn btn--small" href="https://github.com/adamkuiken/Fusion360-pattern-Script" target="_blank" rel="noopener noreferrer">View project <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="panel panel--billboard" id="project-chatgpt" data-stop="project-chatgpt" tabindex="-1" aria-labelledby="chatgpt-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 8 · Projects</p>
+            <h3 class="panel__title" id="chatgpt-title">ChatGPT Custom PowerBI Visual</h3>
+            <ul class="chips" aria-label="Tags"><li>Power BI</li><li>AI</li><li>Analytics</li></ul>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="project">
+              <a class="project__media" href="https://github.com/adamkuiken" target="_blank" rel="noopener noreferrer" aria-label="Open ChatGPT Custom PowerBI Visual on GitHub (new tab)">
+                <img decoding="async" fetchpriority="low" src="assets/images/chatgtlogo2.png" alt="OpenAI logo" width="300" height="168" />
+              </a>
+              <div class="project__text">
+                <p>Delivered a cutting-edge user engagement solution by integrating OpenAI API into a website and Power BI visual, improving user interaction with advanced chatbot capabilities and semantic analysis.</p>
+                <a class="btn btn--small" href="https://github.com/adamkuiken" target="_blank" rel="noopener noreferrer">View project <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="panel panel--billboard" id="project-citymap" data-stop="project-citymap" tabindex="-1" aria-labelledby="citymap-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 9 · Projects</p>
+            <h3 class="panel__title" id="citymap-title">City Map Vector Generator</h3>
+            <ul class="chips" aria-label="Tags"><li>Python</li><li>GIS</li><li>Laser Engraving</li></ul>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="project">
+              <a class="project__media project__media--dark" href="https://github.com/adamkuiken/city_map_vector_generator" target="_blank" rel="noopener noreferrer" aria-label="Open City Map Vector Generator on GitHub (new tab)">
+                <img decoding="async" fetchpriority="low" src="assets/images/web/citymap.jpg" alt="Vector street map of Chicago generated by the tool" width="1320" height="707" />
+              </a>
+              <div class="project__text">
+                <p>Developed a custom application that programmatically generates city maps as high-resolution vector graphics, enabling the creation of precision-cut, map-based art pieces using industrial laser-cutting equipment.</p>
+                <a class="btn btn--small" href="https://github.com/adamkuiken/city_map_vector_generator" target="_blank" rel="noopener noreferrer">View project <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ART GALLERY -->
+      <article class="panel panel--billboard" id="gallery" data-stop="gallery" tabindex="-1" aria-labelledby="gallery-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 10 · Scenic route</p>
+            <h2 class="panel__title" id="gallery-title">Art Gallery</h2>
+            <p class="panel__sub">Some of the Art I have created recently</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <p class="media-line"><strong>Media:</strong> Woodworking · Stained Glass · Spray Paint</p>
+            <div class="gallery">
+              <button type="button" class="gallery__item" data-full="assets/images/web/mural.jpg" aria-label="View mural full size"><img decoding="async" fetchpriority="low" src="assets/images/web/mural-sm.jpg" alt="Spray-paint mural of two soccer players celebrating" width="333" height="720" /></button>
+              <button type="button" class="gallery__item" data-full="assets/images/web/block1.jpg" aria-label="View wooden sculpture full size"><img decoding="async" fetchpriority="low" src="assets/images/web/block1-sm.jpg" alt="Angled wooden sculpture" width="720" height="720" /></button>
+              <button type="button" class="gallery__item" data-full="assets/images/web/board1.jpg" aria-label="View wooden board full size"><img decoding="async" fetchpriority="low" src="assets/images/web/board1-sm.jpg" alt="Hand-cut wooden board" width="540" height="720" /></button>
+              <button type="button" class="gallery__item" data-full="assets/images/web/laserboard1.jpg" aria-label="View laser-etched board full size"><img decoding="async" fetchpriority="low" src="assets/images/web/laserboard1-sm.jpg" alt="Laser-etched wooden board with wavy lines" width="540" height="720" /></button>
+              <button type="button" class="gallery__item" data-full="assets/images/web/multiboard1.jpg" aria-label="View multi-wood panel full size"><img decoding="async" fetchpriority="low" src="assets/images/web/multiboard1-sm.jpg" alt="Inlaid multi-wood panel" width="540" height="720" /></button>
+              <button type="button" class="gallery__item" data-full="assets/images/web/multiboard3.jpg" aria-label="View multi-wood pieces full size"><img decoding="async" fetchpriority="low" src="assets/images/web/multiboard3-sm.jpg" alt="Two inlaid multi-wood pieces" width="540" height="720" /></button>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- SKILLS -->
+      <article class="panel panel--guide" id="skills" data-stop="skills" tabindex="-1" aria-labelledby="skills-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 11 · Skills</p>
+            <h2 class="panel__title" id="skills-title">My Skills</h2>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="skills">
+              <section class="skills__col">
+                <h3 class="skills__head skills__head--red"><svg class="ico ico--nw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Professional</h3>
+                <ul class="chips chips--stack">
+                  <li>Stakeholder Communication</li><li>Cross-Functional Collaboration</li><li>Leadership Without Authority</li>
+                  <li>Strategic Decision-Making</li><li>Root Cause Analysis</li><li>Analytical Thinking</li><li>Ownership Mentality</li>
+                  <li>Engineering Design</li><li>Prioritization &amp; Time Management</li><li>Adaptability in Fast-Paced Environments</li>
+                </ul>
+              </section>
+              <section class="skills__col">
+                <h3 class="skills__head skills__head--blue"><svg class="ico ico--n" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Technical / Analytical</h3>
+                <ul class="chips chips--stack">
+                  <li>Python</li><li>C#</li><li>Java</li><li>C</li><li>R</li><li>SQL</li><li>Unity3D Engine</li><li>Linux</li><li>Azure</li><li>DAX · NodeJS · REST</li>
+                </ul>
+              </section>
+              <section class="skills__col">
+                <h3 class="skills__head skills__head--yellow"><svg class="ico ico--ne" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Creative</h3>
+                <ul class="chips chips--stack">
+                  <li>JavaScript</li><li>HTML</li><li>CSS</li><li>ReactJS</li><li>TypeScript</li><li>Fusion360 CAD</li><li>Arduino</li><li>Power BI</li><li>Git</li><li>Data Visualization</li>
+                </ul>
+              </section>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- CERTIFICATIONS -->
+      <article class="panel panel--shield" id="certifications" data-stop="certifications" tabindex="-1" aria-labelledby="certs-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 12 · Certified</p>
+            <h2 class="panel__title" id="certs-title">Certifications</h2>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="certs">
+              <a class="cert" href="https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/?practice-assessment-type=certification" target="_blank" rel="noopener noreferrer">
+                <span class="cert__shield" aria-hidden="true"><span>Power BI</span><b>DATA</b></span>
+                <span class="cert__name">PowerBI Data Analyst Associate</span>
+                <span class="cert__go">Microsoft Learn <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+              <a class="cert" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification" target="_blank" rel="noopener noreferrer">
+                <span class="cert__shield" aria-hidden="true"><span>Azure</span><b>AI</b></span>
+                <span class="cert__name">Azure AI Engineer Associate</span>
+                <span class="cert__go">Microsoft Learn <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- CONTACT -->
+      <article class="panel panel--neon" id="contact" data-stop="contact" tabindex="-1" aria-labelledby="contact-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 13 · Pull over</p>
+            <h2 class="panel__title" id="contact-title">Get in Touch</h2>
+            <p class="panel__sub">Pull up a stool. Here's where to find me:</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <div class="contact">
+              <a class="contact__btn" href="mailto:adkuiken@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+                <span>Email</span>
+              </a>
+              <a class="contact__btn" href="tel:+17086740833">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l3 3.2-1.8 2.4a12 12 0 0 0 7.1 7.1l2.4-1.8 3.2 3-1.9 3.1C10.4 20.6 3.4 13.6 3.5 5.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+                <span>Phone</span>
+              </a>
+              <a class="contact__btn" href="https://www.linkedin.com/in/adam-kuiken/" target="_blank" rel="noopener noreferrer">
+                <span class="contact__glyph" aria-hidden="true">in</span>
+                <span>LinkedIn</span>
+              </a>
+              <a class="contact__btn" href="https://github.com/adamkuiken" target="_blank" rel="noopener noreferrer">
+                <span class="contact__glyph" aria-hidden="true">&lt;/&gt;</span>
+                <span>GitHub</span>
+              </a>
+            </div>
+            <p class="the-end">The End… <span>for now!</span></p>
+            <p class="bonus-teaser">Psst… stick around for the bonus page: <a href="#making" data-nav="making">How I Made This!</a></p>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- BONUS: HOW I MADE THIS -->
+      <article class="panel panel--roadwork" id="making" data-stop="making" tabindex="-1" aria-labelledby="making-title">
+        <div class="panel__frame">
+          <header class="panel__head">
+            <p class="panel__kicker">Exit 14 · Bonus page</p>
+            <h2 class="panel__title" id="making-title">How I Made This!</h2>
+            <p class="panel__sub">A peek under the hood of this road trip.</p>
+          </header>
+          <div class="panel__body"><div class="panel__content">
+            <p class="making__intro">This whole site is one long scroll. As you scroll, a car drives a single road through ten kinds of scenery, from city streets to a snowy mountain pass to the coast at night, and the sun sets along the way. Every road sign is a page of the portfolio: when you reach one, the camera zooms in and the sign opens into a panel like this one.</p>
+
+            <div class="stack">
+              <section class="stack__item stack__item--html">
+                <h3 class="stack__name">HTML &amp; CSS</h3>
+                <p>Every word on the site is plain, semantic HTML, so it works without JavaScript and reads well for screen readers and search engines. CSS draws the comic look: halftone dots, inked borders, speech bubbles and these panels.</p>
+              </section>
+              <section class="stack__item stack__item--js">
+                <h3 class="stack__name">JavaScript</h3>
+                <p>Plain ES modules, with no framework and no build step: GitHub Pages serves the files exactly as written. JavaScript turns your scroll position into the trip's timeline (drive, pull up to a sign, read, drive on) and keeps each panel in step with the camera.</p>
+              </section>
+              <section class="stack__item stack__item--three">
+                <h3 class="stack__name">Three.js</h3>
+                <p>The 3D world is generated by code each time the page loads: the road, the terrain, more than a thousand trees, the city, and signs painted onto canvas. A custom shader gives every frame its comic-book finish: ink outlines, halftone shading and speed lines.</p>
+              </section>
+              <section class="stack__item stack__item--react">
+                <h3 class="stack__name">React?</h3>
+                <p>React is in my toolkit, but I left it out here on purpose. The scene redraws up to 60 times a second straight from your scroll position, so the code talks to the page directly. A framework would add download weight without making the drive any smoother.</p>
+              </section>
+            </div>
+
+            <h3 class="making__head">Built to run smoothly</h3>
+            <ul class="bullets">
+              <li>Shaders and textures are prepared before you set off, so the drive doesn't stutter.</li>
+              <li>If your graphics card is working hard, the scene renders fewer pixels to stay smooth.</li>
+              <li>When you stop to read, it redraws less often to save battery.</li>
+              <li>Prefer less motion, or using a browser without WebGL 2? You get a flat comic-book version of the same content.
+                <button type="button" class="link-btn" data-mode-toggle><span class="when-drive">Switch to the comic version</span><span class="when-comic">Take the drive instead</span></button></li>
+            </ul>
+
+            <p class="making__credits">Fonts: Bangers and Comic Neue (SIL Open Font License) · 3D engine: three.js (MIT License) · Hosted on GitHub Pages · <a href="https://github.com/adamkuiken/adamkuiken.github.io" target="_blank" rel="noopener noreferrer">View the source on GitHub</a></p>
+            <footer class="footer">© <span data-year>2026</span> Adam Kuiken • Built with HTML, CSS, JavaScript &amp; Three.js</footer>
+          </div></div>
+        </div>
+      </article>
+    </div>
   </main>
 
-  <script>
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll to drive</span>
+    <span class="scroll-hint__arrow"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12L8 13z" fill="currentColor"/></svg></span>
+  </div>
 
-    // Smooth scrolling with correct offset for sticky nav (works even if scroll-behavior is unsupported)
-    const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+  <nav class="route" aria-label="Road trip stops">
+    <div class="route__road" aria-hidden="true"></div>
+    <ol class="route__stops"></ol>
+    <div class="route__car" aria-hidden="true">
+      <svg viewBox="0 0 40 22"><path d="M4 14 L6 8 Q8 4 13 4 L24 4 Q28 4 31 8 L36 10 Q38 11 38 14 L38 16 L2 16 L2 14 Z" fill="#ef3e36" stroke="#15121a" stroke-width="2" stroke-linejoin="round"/><path d="M11 8 L13 6 L23 6 L27 9 Z" fill="#8fd3ff" stroke="#15121a" stroke-width="1.5"/><circle cx="10" cy="16" r="3.6" fill="#15121a"/><circle cx="30" cy="16" r="3.6" fill="#15121a"/><circle cx="10" cy="16" r="1.4" fill="#dfe3ec"/><circle cx="30" cy="16" r="1.4" fill="#dfe3ec"/></svg>
+    </div>
+  </nav>
 
-    function scrollToId(id){
-      const el = document.getElementById(id);
-      if(!el) return;
-      const y = el.getBoundingClientRect().top + window.scrollY - navHeight - 14;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
+  <div class="track" aria-hidden="true"></div>
 
-    document.querySelectorAll('[data-target]').forEach(btn => {
-      btn.addEventListener('click', () => scrollToId(btn.getAttribute('data-target')));
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Handle scrolling buttons (nav + hero CTAs)
-    document.querySelectorAll('[data-target]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        scrollToId(btn.getAttribute('data-target'));
-
-        // Close mobile menu after selection
-        const menu = document.getElementById('navMenu');
-        const toggle = document.querySelector('.nav-toggle');
-        if(menu && menu.classList.contains('is-open')){
-          menu.classList.remove('is-open');
-          toggle?.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-
-    // Mobile menu toggle
-    const toggle = document.querySelector('.nav-toggle');
-    const menu = document.getElementById('navMenu');
-
-    if(toggle && menu){
-      toggle.addEventListener('click', () => {
-        const isOpen = menu.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
-
-      // Close on outside click
-      document.addEventListener('click', (e) => {
-        const t = e.target;
-        const clickedInside = menu.contains(t) || toggle.contains(t);
-        if(!clickedInside && menu.classList.contains('is-open')){
-          menu.classList.remove('is-open');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-
-  </script>
+  <dialog class="lightbox" aria-label="Artwork">
+    <form method="dialog"><button class="lightbox__close" aria-label="Close"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></form>
+    <img class="lightbox__img" alt="" />
+  </dialog>
 </body>
 </html>
