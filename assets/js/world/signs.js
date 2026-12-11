@@ -135,6 +135,12 @@ function drawGuide(sp, img) {
     drawImg(g, img, bx + 16, by + 16, bw - 32, bh - 32, sp.imageFit || 'contain');
     g.lineWidth = 9; g.strokeStyle = '#fff'; rr(g, bx, by, bw, bh, 22); g.stroke();
   }
+  if (sp.badge) {
+    burst(g, W - 190, 112, 104, 74, 14, '#ffd23f');
+    g.save(); g.translate(W - 190, 116); g.rotate(-0.14);
+    text(g, sp.badge, 0, 0, { size: 46, color: '#ef3e36', stroke: '#111', lw: 7, align: 'center', maxW: 150 });
+    g.restore();
+  }
   return c;
 }
 
@@ -161,6 +167,34 @@ function drawBillboard(sp, imgs) {
     g.beginPath(); g.moveTo(490, 330); g.lineTo(420, 300); g.lineTo(496, 380); g.stroke();
     g.fillStyle = '#fff'; g.fillRect(476, 320, 30, 64);
     (sp.subLines || [sp.sub]).forEach((l, i, a) => text(g, l, 720, 357 + (i - (a.length - 1) / 2) * 54, { size: 50, color: '#111', align: 'center', maxW: 460 }));
+    g.lineWidth = 16; g.strokeStyle = '#111'; g.strokeRect(8, 8, W - 16, H - 16);
+    return c;
+  }
+
+  if (sp.variant === 'resume') {
+    g.fillStyle = '#1f7ae0'; g.fillRect(0, 0, W, H);
+    dots(g, 0, 0, W, H, 'rgba(255,255,255,0.13)', 20, 4.5);
+    const img = imgs[0];
+    const ph = H - 64, pw = img ? ph * (img.width / img.height) : ph * 0.77;
+    g.save();
+    g.translate(48 + pw / 2, H / 2); g.rotate(-0.045);
+    g.fillStyle = '#111'; g.fillRect(-pw / 2 + 12, -ph / 2 + 12, pw, ph);
+    g.fillStyle = '#fff'; g.fillRect(-pw / 2, -ph / 2, pw, ph);
+    if (img) g.drawImage(img, -pw / 2 + 6, -ph / 2 + 6, pw - 12, ph - 12);
+    g.lineWidth = 6; g.strokeStyle = '#111'; g.strokeRect(-pw / 2, -ph / 2, pw, ph);
+    g.restore();
+    const cx = 48 + pw + (W - 48 - pw) / 2;
+    text(g, sp.title, cx, 132, { size: 124, color: '#ffd23f', stroke: '#111', lw: 16, align: 'center', shadow: '#111', maxW: W - pw - 130 });
+    g.fillStyle = '#fff'; rr(g, cx - 260, 230, 520, 90, 18); g.fill();
+    g.lineWidth = 8; g.strokeStyle = '#111'; g.stroke();
+    text(g, sp.sub, cx, 277, { size: 50, color: '#111', align: 'center', maxW: 480 });
+    g.fillStyle = '#ffd23f'; rr(g, cx - 250, 358, 370, 86, 16); g.fill();
+    g.lineWidth = 8; g.strokeStyle = '#111'; g.stroke();
+    arrow(g, cx - 205, 401, 58, '#111', PI / 2);
+    text(g, 'GRAB THE PDF', cx - 160, 404, { size: 54, color: '#111', maxW: 270 });
+    burst(g, W - 104, H - 100, 78, 54, 12, '#ef3e36');
+    text(g, 'EXIT', W - 104, H - 118, { size: 32, color: '#fff', align: 'center' });
+    text(g, String(sp.exit), W - 104, H - 84, { size: 46, color: '#ffd23f', stroke: '#111', lw: 7, align: 'center' });
     g.lineWidth = 16; g.strokeStyle = '#111'; g.strokeRect(8, 8, W - 16, H - 16);
     return c;
   }

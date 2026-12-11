@@ -27,7 +27,7 @@ const CFG = {
 };
 const SECTION_COLORS = {
   about: '#ffd23f', career: '#118c4f', projects: '#ff8c2b', art: '#ef3e36',
-  skills: '#1f7ae0', certifications: '#1f7ae0', contact: '#ff4fd8', making: '#ff9f1c',
+  skills: '#1f7ae0', certifications: '#1f7ae0', resume: '#3fa9f5', contact: '#ff4fd8', making: '#ff9f1c',
 };
 
 const ui = {
@@ -272,7 +272,8 @@ function buildTimeline() {
     push({ type: 'in', len: vh * CFG.focusInVh, i, park });
     const ov = panels[i].overflow;
     push({ type: 'hold', len: Math.max(vh * CFG.holdMinVh, ov + vh * CFG.holdPadVh), i, park, ov });
-    if (i < STOPS.length - 1) push({ type: 'out', len: vh * CFG.focusOutVh, i, park });
+    // the panel leaves scrolled to its end, so focus-out needs the same overflow
+    if (i < STOPS.length - 1) push({ type: 'out', len: vh * CFG.focusOutVh, i, park, ov });
     sPrev = park;
   });
   return { segs, total: px };

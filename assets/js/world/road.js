@@ -8,7 +8,7 @@ import * as THREE from 'three';
 export const ROAD_HALF = 6;      // half width of the asphalt
 export const LANE = 3;           // car drives in the right lane
 export const ROAD_START = -340;  // s where the asphalt begins (behind the start line)
-export const ROAD_END = 2790;    // s where the road ends at the cliff (past the last exit)
+export const ROAD_END = 2890;    // s where the road ends at the cliff (past the last exit)
 
 const Z0 = 800, Z1 = -3700;
 const N = Z0 - Z1 + 1;

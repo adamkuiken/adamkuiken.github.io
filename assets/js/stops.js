@@ -9,7 +9,7 @@ const WEB = 'assets/images/web/';
 export const STOPS = [
   {
     id: 'about', section: 'about', exit: 1, s: 175, side: 1, label: 'About Me',
-    sign: { type: 'billboard', variant: 'about', title: 'ABOUT ME', subLines: ['SOFTWARE ENGINEER,', 'ARTIST & SOCCER PLAYER'], image: WEB + 'me-sm.jpg' },
+    sign: { type: 'billboard', variant: 'about', title: 'ABOUT ME', subLines: ['SENIOR SOFTWARE', 'ENGINEER, ARTIST', '& SOCCER PLAYER'], image: WEB + 'me-sm.jpg' },
   },
   {
     id: 'career-sralab', section: 'career', exit: 2, s: 385, side: 1, label: 'Shirley Ryan AbilityLab',
@@ -29,7 +29,7 @@ export const STOPS = [
   },
   {
     id: 'career-colaberry', section: 'career', exit: 6, s: 1265, side: 1, label: 'Colaberry',
-    sign: { type: 'guide', lines: ['COLABERRY INC.'], sub: 'DATA ANALYTICS DEVELOPER', image: IMG + 'colaberry.png' },
+    sign: { type: 'guide', lines: ['COLABERRY INC.'], sub: 'SENIOR SOFTWARE ENGINEER', badge: 'PROMOTED!', image: IMG + 'colaberry.png' },
   },
   {
     id: 'project-fusion', section: 'projects', exit: 7, s: 1455, side: 1, label: 'Fusion360 Pattern Script',
@@ -65,11 +65,15 @@ export const STOPS = [
     },
   },
   {
-    id: 'contact', section: 'contact', exit: 13, s: 2540, side: 1, label: 'Get in Touch',
-    sign: { type: 'neon', title: 'GET IN TOUCH', sub: 'OPEN 24/7  ·  EXIT 13' },
+    id: 'resume', section: 'resume', exit: 13, s: 2490, side: -1, label: 'My Resume',
+    sign: { type: 'billboard', variant: 'resume', title: 'MY RESUME', sub: 'SENIOR SOFTWARE ENGINEER', image: WEB + 'resume-sm.jpg' },
   },
   {
-    id: 'making', section: 'making', exit: 14, s: 2720, side: -1, label: 'How I Made This!',
+    id: 'contact', section: 'contact', exit: 14, s: 2640, side: 1, label: 'Get in Touch',
+    sign: { type: 'neon', title: 'GET IN TOUCH', sub: 'OPEN 24/7  ·  EXIT 14' },
+  },
+  {
+    id: 'making', section: 'making', exit: 15, s: 2820, side: -1, label: 'How I Made This!',
     sign: { type: 'roadwork', title: 'HOW I MADE THIS!', sub: 'HTML · CSS · JAVASCRIPT · THREE.JS' },
   },
 ];
@@ -81,7 +85,7 @@ export const GANTRIES = [
   { s: 1378, title: 'PROJECTS', sub: 'NEXT 3 EXITS' },
   { s: 1862, title: 'ART GALLERY', sub: 'SCENIC ROUTE' },
   { s: 2128, title: 'SKILLS & CERTS', sub: 'NEXT 2 EXITS' },
-  { s: 2438, title: 'FINAL STRETCH', sub: 'NEXT 2 EXITS' },
+  { s: 2422, title: 'FINAL STRETCH', sub: 'NEXT 3 EXITS' },
 ];
 
 /* The art itself, framed along the scenic route before the gallery stop. */
@@ -109,6 +113,7 @@ export const SECTIONS = [
   { id: 'art', stop: 'gallery', comic: 'gallery' },
   { id: 'skills', stop: 'skills', comic: 'skills' },
   { id: 'certifications', stop: 'certifications', comic: 'certifications' },
+  { id: 'resume', stop: 'resume', comic: 'resume' },
   { id: 'contact', stop: 'contact', comic: 'contact' },
   { id: 'making', stop: 'making', comic: 'making' },
 ];

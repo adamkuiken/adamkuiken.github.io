@@ -658,7 +658,7 @@ function setPieces(root, updaters, { toon, R, bulbMat }) {
     const neon = new THREE.MeshBasicMaterial({ color: '#ff4fd8' });
     d.add(box(15.6, 0.16, 0.16, neon, 0, 5.15, 4.35));
     d.add(box(0.16, 0.16, 8.6, neon, 7.85, 5.15, 0), box(0.16, 0.16, 8.6, neon, -7.85, 5.15, 0));
-    place(d, 2566, 22, PI / 2);
+    place(d, 2666, 22, PI / 2);
   }
 
   /* Work zone around the bonus "How I made this" stop */
@@ -673,7 +673,7 @@ function setPieces(root, updaters, { toon, R, bulbMat }) {
       return c;
     };
     // a line of cones on the left shoulder leading up to the sign
-    for (let i = 0; i < 7; i++) place(cone(), 2664 + i * 7, -7.2);
+    for (let i = 0; i < 7; i++) place(cone(), 2764 + i * 7, -7.2);
     const barricade = () => {
       const b = new THREE.Group();
       for (const y of [0.8, 1.4]) {
@@ -682,8 +682,8 @@ function setPieces(root, updaters, { toon, R, bulbMat }) {
       b.add(box(0.12, 1.7, 0.12, black, -1.45, 0.85, 0), box(0.12, 1.7, 0.12, black, 1.45, 0.85, 0));
       return b;
     };
-    place(barricade(), 2703, -9.8, PI / 2);
-    place(barricade(), 2733, -9.8, PI / 2);
+    place(barricade(), 2803, -9.8, PI / 2);
+    place(barricade(), 2833, -9.8, PI / 2);
   }
 
   /* Road-end barrier */
